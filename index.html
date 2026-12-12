@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EINBRAINTON | Image Studio - Resizer & Cropper</title>
-    <!-- Tailwind CSS -->
+    
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Hind Siliguri (Bengali) & Inter (English/UI) -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
+    
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
@@ -37,7 +37,7 @@
             font-family: 'Inter', sans-serif;
         }
 
-        /* Screenshot-accurate Neon Green Glowing Card */
+        
         .ebt-card {
             background-color: var(--ebt-card);
             border: 1px solid rgba(0, 230, 91, 0.55);
@@ -51,19 +51,19 @@
             transform: translateY(-1px);
         }
 
-        /* Live Clock Pill matching screenshot top-right */
+        
         .ebt-clock-pill {
             background-color: #11161d;
             border: 1px solid rgba(0, 230, 91, 0.45);
             box-shadow: 0 0 12px rgba(0, 230, 91, 0.18);
         }
 
-        /* Mint Hero Banner matching screenshot */
+        
         .ebt-mint-banner {
             background: linear-gradient(180deg, #6ee76b 0%, #5ce066 100%);
         }
 
-        /* Pitch-Black Mode Navigation Bar & Glowing Green-Border Buttons */
+        
         .ebt-mode-bar {
             background-color: #090a0f;
             border-bottom: 1px solid rgba(0, 230, 91, 0.28);
@@ -90,7 +90,7 @@
             color: #000000 !important;
         }
 
-        /* Transparency Checkerboard Grid */
+        
         .checkerboard {
             background-color: #131b2e;
             background-image: 
@@ -102,7 +102,7 @@
             background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
         }
 
-        /* Custom Range Slider in Neon Green */
+        
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
@@ -131,7 +131,7 @@
             transform: scale(1.15);
         }
 
-        /* Custom Scrollbar */
+        
         ::-webkit-scrollbar {
             width: 7px;
             height: 7px;
@@ -151,11 +151,11 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- 1. TOP PITCH-BLACK HEADER BAR (Matching Screenshot) -->
+    
     <header class="bg-[#090a0f] border-b border-emerald-500/20 px-4 py-3">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             
-            <!-- Left Spacer / Brand Tag on Desktop -->
+            
             <div class="hidden lg:flex items-center gap-2 min-w-[210px]">
                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#101524] border border-emerald-500/40 text-emerald-400">
                     <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
@@ -163,7 +163,7 @@
                 </span>
             </div>
 
-            <!-- Centered Bold White Brand Title -->
+            
             <div class="text-center">
                 <h1 class="en-font text-xl sm:text-2xl font-extrabold tracking-wider text-white uppercase flex items-center justify-center gap-2">
                     <span>EINBRAINTON</span>
@@ -171,15 +171,15 @@
                 </h1>
             </div>
 
-            <!-- Right Controls: Language Switcher + Live Digital Clock Pill -->
+            
             <div class="flex items-center gap-2.5">
-                <!-- Bilingual Language Toggle Button -->
+                
                 <button type="button" id="langToggleBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#101524] hover:bg-[#1a2238] border border-[#00e65b]/60 text-white text-xs font-bold shadow-md transition active:scale-95" title="Switch Language / ভাষা পরিবর্তন করুন">
                     <i data-lucide="languages" class="w-3.5 h-3.5 text-[#00e65b]"></i>
                     <span id="langToggleLabel" class="en-font">English (EN)</span>
                 </button>
 
-                <!-- Live Digital Clock & Date Pill (Matching Screenshot) -->
+                
                 <div class="ebt-clock-pill px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs num-font">
                     <span class="w-2 h-2 rounded-full bg-[#00e65b] animate-pulse"></span>
                     <span id="liveTime" class="font-bold text-white tracking-wide">05:47:01</span>
@@ -191,7 +191,7 @@
         </div>
     </header>
 
-    <!-- 2. MINT-LIME GREEN HERO BAR (Google Search Bar Restored) -->
+    
     <section class="ebt-mint-banner px-4 py-4 shadow-md">
         <div class="max-w-3xl mx-auto">
             <form id="googleSearchForm" action="https://www.google.com/search" method="GET" target="_blank" class="flex items-center gap-2">
@@ -205,7 +205,7 @@
         </div>
     </section>
 
-    <!-- 3. PITCH-BLACK MODE NAVIGATION BAR (Notice Removed, Black Bar with Green-Border Buttons) -->
+    
     <nav class="ebt-mode-bar px-4 py-2.5 shadow-lg sticky top-0 z-30">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
             <button type="button" data-mode="fit" class="nav-mode-btn active px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5">
@@ -227,10 +227,10 @@
         </div>
     </nav>
 
-    <!-- 4. MAIN DEEP MIDNIGHT WORKSPACE -->
+    
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 flex flex-col">
 
-        <!-- Toast Notification Box (Replaces alert) -->
+        
         <div id="toastBox" class="fixed bottom-14 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
             <div class="bg-[#182238] border border-[#00e676] text-white px-4 py-3 rounded-xl shadow-[0_0_20px_rgba(0,230,118,0.35)] flex items-center gap-3">
                 <i data-lucide="check-circle-2" class="w-5 h-5 text-[#00e676] shrink-0"></i>
@@ -238,7 +238,7 @@
             </div>
         </div>
 
-        <!-- Initial Upload Dropzone Screen -->
+        
         <div id="uploadSection" class="flex-1 flex flex-col items-center justify-center py-6">
             <div id="dropZone" class="ebt-card ebt-card-hover w-full max-w-2xl rounded-2xl p-8 sm:p-12 text-center cursor-pointer group">
                 <input type="file" id="fileInput" accept="image/png, image/jpeg, image/webp, image/gif, image/bmp" class="hidden">
@@ -269,13 +269,13 @@
             </div>
         </div>
 
-        <!-- Active Editor Workspace -->
+        
         <div id="editorWorkspace" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
-            <!-- Left Column: Live Canvas Preview (7 Cols) -->
+            
             <div class="lg:col-span-7 flex flex-col gap-4">
                 
-                <!-- Original vs Output Dimensions Card -->
+                
                 <div class="ebt-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="p-2.5 rounded-xl bg-[#0d0c22] border border-emerald-500/30 text-[#00e676]">
@@ -308,7 +308,7 @@
                     </div>
                 </div>
 
-                <!-- Live Preview Viewport Card -->
+                
                 <div class="ebt-card rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[360px] sm:min-h-[470px] relative overflow-hidden">
                     <div class="w-full flex items-center justify-between mb-3">
                         <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0d0c22] border border-[#00e676]/40 text-[#00e676] flex items-center gap-1.5">
@@ -321,19 +321,19 @@
                         </button>
                     </div>
 
-                    <!-- Canvas Wrapper -->
+                    
                     <div class="relative flex items-center justify-center max-w-full max-h-[58vh] rounded-xl overflow-hidden shadow-2xl border border-emerald-500/40 checkerboard my-auto">
                         <canvas id="previewCanvas" class="max-w-full max-h-[58vh] block touch-none"></canvas>
                     </div>
 
-                    <!-- Crop Mode Helper Hint -->
+                    
                     <div id="cropHint" class="hidden mt-3 text-xs text-[#ffd600] bg-[#0d0c22] border border-[#ffd600]/40 px-3.5 py-1.5 rounded-lg flex items-center gap-2">
                         <i data-lucide="move" class="w-3.5 h-3.5 shrink-0"></i>
                         <span data-i18n="cropHintText">ছবির ওপরের বক্সটি মাউস বা আঙুল দিয়ে টেনে ক্রপ করার অংশ ঠিক করুন</span>
                     </div>
                 </div>
 
-                <!-- Quick Presets Grid Card -->
+                
                 <div class="ebt-card rounded-2xl p-4">
                     <div class="text-xs font-bold uppercase tracking-wider text-[#00e676] mb-3 flex items-center gap-1.5">
                         <i data-lucide="zap" class="w-4 h-4 text-[#ffd600]"></i>
@@ -360,18 +360,18 @@
                 </div>
             </div>
 
-            <!-- Right Column: Controls & Export Settings (5 Cols) -->
+            
             <div class="lg:col-span-5 flex flex-col gap-4">
                 
-                <!-- Mode Description Banner Card -->
+                
                 <div id="modeDescription" class="ebt-card rounded-2xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed border-l-4 border-l-[#00e676]">
-                    <!-- Filled dynamically by language script -->
+                    
                 </div>
 
-                <!-- Custom Dimensions & Mode Options Card -->
+                
                 <div class="ebt-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
                     
-                    <!-- Crop Specific Controls (Hidden unless Crop Mode active) -->
+                    
                     <div id="cropControls" class="hidden flex-col gap-3 pb-3.5 border-b border-emerald-500/20">
                         <label class="text-xs font-bold text-[#00e676] uppercase tracking-wider" data-i18n="cropRatioLabel">ক্রপ অনুপাত (Crop Aspect Ratio)</label>
                         <div class="grid grid-cols-5 gap-1.5 num-font">
@@ -387,14 +387,14 @@
                         </label>
                     </div>
 
-                    <!-- Width & Height Inputs -->
+                    
                     <div id="dimensionInputsWrapper" class="flex flex-col gap-3">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-bold text-white flex items-center gap-1.5">
                                 <i data-lucide="ruler" class="w-4 h-4 text-[#00e676]"></i>
                                 <span data-i18n="customDimTitle">কাস্টম মাপ (Width × Height)</span>
                             </span>
-                            <!-- Aspect Ratio Lock Button (Visible in Resize Mode) -->
+                            
                             <button type="button" id="aspectLockBtn" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#00c853]/20 text-[#00e676] border border-[#00e676]/50 hover:bg-[#00c853]/30 transition">
                                 <i id="lockIcon" data-lucide="link" class="w-3.5 h-3.5"></i>
                                 <span id="lockText">লক (Locked)</span>
@@ -426,9 +426,9 @@
                         </div>
                     </div>
 
-                    <!-- Mode 1 Specific: Background Fill & Inner Padding -->
+                    
                     <div id="fitControls" class="flex flex-col gap-4 pt-3.5 border-t border-emerald-500/20">
-                        <!-- Smart Background Remover Section -->
+                       
                         <div class="bg-[#070812] border border-emerald-500/35 rounded-xl p-3 flex flex-col gap-2.5">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-[#00e65b] uppercase tracking-wider flex items-center gap-1.5">
@@ -481,7 +481,7 @@
                                 </button>
                             </div>
 
-                            <!-- Custom Color Picker -->
+                            
                             <div class="mt-2.5 flex items-center justify-between bg-[#070812] border border-emerald-500/30 rounded-xl px-3 py-2">
                                 <span class="text-xs text-slate-300" data-i18n="customColorLabel">নিজের পছন্দমতো রঙ (Custom Color):</span>
                                 <div class="flex items-center gap-2">
@@ -491,7 +491,7 @@
                             </div>
                         </div>
 
-                        <!-- Inner Padding Slider -->
+                        
                         <div>
                             <div class="flex items-center justify-between mb-1.5">
                                 <label for="paddingSlider" class="text-xs font-bold text-slate-200" data-i18n="paddingLabel">ভেতরের মার্জিন / প্যাডিং (Padding)</label>
@@ -502,7 +502,7 @@
                     </div>
                 </div>
 
-                <!-- Export & Download Card -->
+                
                 <div class="ebt-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
                     <h3 class="text-sm font-bold text-white flex items-center gap-2 uppercase tracking-wide">
                         <i data-lucide="download" class="w-4 h-4 text-[#00e676]"></i>
@@ -525,7 +525,7 @@
                         </div>
                     </div>
 
-                    <!-- Quality Slider (Active for JPG/WEBP) -->
+                    
                     <div id="qualityWrapper" class="opacity-45 pointer-events-none transition-opacity">
                         <div class="flex items-center justify-between mb-1.5">
                             <label for="qualitySlider" class="text-xs text-slate-300" data-i18n="qualityLabel">ছবির কোয়ালিটি (JPG/WEBP Quality)</label>
@@ -534,7 +534,7 @@
                         <input type="range" id="qualitySlider" min="10" max="100" value="92" class="w-full">
                     </div>
 
-                    <!-- Glowing Emerald Download CTA -->
+                    
                     <button type="button" id="downloadBtn" class="w-full py-3.5 px-6 rounded-xl bg-[#00c853] hover:bg-[#00e676] text-[#0b0e11] font-extrabold text-base shadow-[0_0_20px_rgba(0,200,83,0.45)] flex items-center justify-center gap-2.5 transition transform active:scale-[0.98]">
                         <i data-lucide="download-cloud" class="w-5 h-5 stroke-[2.5]"></i>
                         <span data-i18n="downloadBtnText">ছবি ডাউনলোড করুন (Download)</span>
@@ -545,7 +545,7 @@
         </div>
     </main>
 
-    <!-- 5. PITCH-BLACK FOOTER MATCHING SCREENSHOT -->
+    
     <footer class="bg-[#090a0f] border-t border-emerald-500/25 py-3.5 px-4 text-center text-xs sm:text-sm mt-auto">
         <p class="en-font text-slate-200">
             © 2026 <span class="font-bold text-white">EINBRAINTON</span> | Developed by 
@@ -553,14 +553,14 @@
         </p>
     </footer>
 
-    <!-- Hidden Full-Resolution Export Canvas -->
+    
     <canvas id="exportCanvas" class="hidden"></canvas>
 
     <script>
-        // Initialize Icons
+        
         lucide.createIcons();
 
-        // Bilingual Dictionary (Bengali & English)
+        
         const i18n = {
             bn: {
                 safeBadge: '১০০% অফলাইন ও নিরাপদ',
@@ -684,16 +684,16 @@
             }
         };
 
-        // Application State
+        
         const state = {
-            lang: 'bn', // 'bn' | 'en'
+            lang: 'bn', 
             origImg: null,
             img: null,
             origWidth: 0,
             origHeight: 0,
             origFileSize: 0,
             origName: 'einbrainton-photo',
-            mode: 'fit', // 'fit' | 'resize' | 'crop'
+            mode: 'fit', 
             targetWidth: 500,
             targetHeight: 500,
             aspectLocked: true,
@@ -723,7 +723,7 @@
             }
         };
 
-        // DOM Elements
+        
         const el = {
             langToggleBtn: document.getElementById('langToggleBtn'),
             langToggleLabel: document.getElementById('langToggleLabel'),
@@ -777,7 +777,7 @@
         const previewCtx = el.previewCanvas.getContext('2d');
         const exportCtx = el.exportCanvas.getContext('2d');
 
-        // Live Digital Clock matching EINBRAINTON Screenshot
+        
         function updateClock() {
             const now = new Date();
             let hours = now.getHours();
@@ -797,7 +797,7 @@
         updateClock();
         setInterval(updateClock, 1000);
 
-        // Apply Bilingual Language Translations
+        
         function applyLanguage(lang) {
             state.lang = lang;
             document.documentElement.lang = lang;
@@ -828,7 +828,7 @@
             applyLanguage(state.lang === 'bn' ? 'en' : 'bn');
         });
 
-        // Toast Helper
+        
         let toastTimer;
         function showToast(msg) {
             el.toastMessage.textContent = msg;
@@ -871,7 +871,7 @@
             showToast(`${i18n[state.lang].toastApplied}${state.targetWidth} × ${state.targetHeight} px`);
         }
 
-        // File Upload, Drag-and-Drop & Clipboard Paste
+        
         el.dropZone.addEventListener('click', () => el.fileInput.click());
         el.topUploadBtn.addEventListener('click', () => el.fileInput.click());
 
@@ -948,7 +948,7 @@
             reader.readAsDataURL(file);
         }
 
-        // Smart Flood-Fill Background Remover (Edge-Connected + Anti-Aliased Feathering)
+        
         function processBackgroundRemoval(seedR, seedG, seedB, startPoints = null) {
             if (!state.origImg) return;
             const w = state.origWidth;
@@ -981,7 +981,7 @@
                     }
                 });
             } else {
-                // Seed from all 4 image edges matching the dominant outer background color
+                
                 for (let x = 0; x < w; x++) {
                     [x, (h - 1) * w + x].forEach(pos => {
                         if (!visited[pos] && colorDist(pos * 4) <= tol * 1.35) {
@@ -1150,7 +1150,7 @@
             }
         }
 
-        // Emerald Nav Bar Mode Switcher
+        
         document.querySelectorAll('.nav-mode-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 if (btn.id === 'topUploadBtn') return;
@@ -1199,7 +1199,7 @@
             }
         }
 
-        // Aspect Ratio Lock Toggle (Mode 2)
+        
         el.aspectLockBtn.addEventListener('click', () => {
             state.aspectLocked = !state.aspectLocked;
             const dict = i18n[state.lang];
@@ -1219,7 +1219,7 @@
             renderPreview();
         });
 
-        // Dimension Input Listeners
+        
         el.inputWidth.addEventListener('input', () => {
             let val = parseInt(el.inputWidth.value, 10);
             if (isNaN(val) || val < 1) return;
@@ -1257,7 +1257,7 @@
             renderPreview();
         });
 
-        // Quick Preset Buttons
+        
         document.querySelectorAll('.preset-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 applyDimensions(parseInt(btn.dataset.w, 10), parseInt(btn.dataset.h, 10));
@@ -1278,7 +1278,7 @@
             showToast(i18n[state.lang].toastReset);
         });
 
-        // Background Fill Options (Mode 1)
+       
         document.querySelectorAll('.bg-option-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.bg-option-btn').forEach(b => {
@@ -1310,7 +1310,7 @@
             renderPreview();
         });
 
-        // Crop Controls
+        
         document.querySelectorAll('.crop-ratio-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.crop-ratio-btn').forEach(b => {
@@ -1362,7 +1362,7 @@
             state.crop.y = Math.max(0, Math.min(state.origHeight - state.crop.h, Math.round(centerY - state.crop.h / 2)));
         }
 
-        // Format & Quality Listeners
+        
         el.exportFormat.addEventListener('change', (e) => {
             state.format = e.target.value;
             if (state.format === 'image/png') {
@@ -1380,7 +1380,7 @@
             updateOutputStats();
         });
 
-        // Core Canvas Image Rendering
+        
         function drawProcessedImage(ctx, width, height) {
             ctx.clearRect(0, 0, width, height);
 
@@ -1451,7 +1451,7 @@
             }
         }
 
-        // Render Live Preview
+        
         function renderPreview() {
             if (!state.img) return;
 
@@ -1478,12 +1478,12 @@
                 previewCtx.fillRect(0, cy, cx, ch);
                 previewCtx.fillRect(cx + cw, cy, pW - (cx + cw), ch);
 
-                // Neon Green Crop Frame
+                
                 previewCtx.strokeStyle = '#00e676';
                 previewCtx.lineWidth = 2;
                 previewCtx.strokeRect(cx, cy, cw, ch);
 
-                // Rule of thirds lines
+                
                 previewCtx.strokeStyle = 'rgba(0, 230, 118, 0.35)';
                 previewCtx.lineWidth = 1;
                 previewCtx.beginPath();
@@ -1497,7 +1497,7 @@
                 previewCtx.lineTo(cx + cw, cy + (ch * 2) / 3);
                 previewCtx.stroke();
 
-                // Handles
+                
                 const handleSize = 10;
                 previewCtx.fillStyle = '#00e676';
                 previewCtx.strokeStyle = '#0b0e11';
@@ -1537,7 +1537,7 @@
             updateOutputStats();
         }
 
-        // Update Output Dimensions & File Size Estimate
+        
         let estimateTimeout;
         function updateOutputStats() {
             if (!state.img) return;
@@ -1566,7 +1566,7 @@
             }, 150);
         }
 
-        // Interactive Crop Mouse & Touch Handlers
+        
         function getCanvasCoords(e) {
             const rect = el.previewCanvas.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -1676,7 +1676,7 @@
         window.addEventListener('touchmove', onPointerMove, { passive: false });
         window.addEventListener('touchend', onPointerUp);
 
-        // Download Button
+        
         el.downloadBtn.addEventListener('click', () => {
             if (!state.img) return;
 
@@ -1710,7 +1710,7 @@
             }, state.format, state.quality);
         });
 
-        // Initialize Default Language
+        
         applyLanguage('bn');
     </script>
 </body>
