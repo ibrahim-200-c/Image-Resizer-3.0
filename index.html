@@ -1508,7 +1508,7 @@
         window.addEventListener('touchend', onPointerUp);
 
         
-        el.downloadBtn.addEventListener('click', async () => {
+        el.downloadBtn.addEventListener('click', () => {
             if (!state.img) return;
 
             let finalW = state.targetWidth;
@@ -1527,44 +1527,36 @@
             const ext = extMap[state.format] || 'png';
             const cleanName = (el.exportFilename.value.trim() || 'einbrainton-photo') + `.${ext}`;
 
-            const isAndroid = /Android/i.test(navigator.userAgent);
+            el.exportCanvas.toBlob(async (blob) => {
+                if (!blob) return;
 
-            try {
-                const dataUrl = el.exportCanvas.toDataURL(state.format, state.quality);
+                if (navigator.canShare) {
+                    const file = new File([blob], cleanName, { type: state.format });
+                    if (navigator.canShare({ files: [file] })) {
+                        try {
+                            await navigator.share({
+                                files: [file],
+                                title: cleanName
+                            });
+                            showToast(`${i18n[state.lang].toastDownload}${cleanName}`);
+                            return;
+                        } catch (err) {
+                            if (err && err.name === 'AbortError') return;
+                        }
+                    }
+                }
+
+                const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = dataUrl;
+                a.href = url;
                 a.download = cleanName;
-                a.rel = 'noopener';
                 a.style.display = 'none';
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
                 showToast(`${i18n[state.lang].toastDownload}${cleanName}`);
-            } catch (err) {
-                el.exportCanvas.toBlob(async (blob) => {
-                    if (!blob) return;
-
-                    if (isAndroid && navigator.canShare) {
-                        const file = new File([blob], cleanName, { type: state.format });
-                        if (navigator.canShare({ files: [file] })) {
-                            try {
-                                await navigator.share({ files: [file], title: cleanName });
-                                return;
-                            } catch (e) {}
-                        }
-                    }
-
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = cleanName;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    setTimeout(() => URL.revokeObjectURL(url), 5000);
-                    showToast(`${i18n[state.lang].toastDownload}${cleanName}`);
-                }, state.format, state.quality);
-            }
+            }, state.format, state.quality);
         });
 
         
