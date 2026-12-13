@@ -472,7 +472,7 @@
                                 <span class="text-xs text-slate-300" data-i18n="customColorLabel">নিজের পছন্দমতো রঙ (Custom Color):</span>
                                 <div class="flex items-center gap-2">
                                     <input type="color" id="customBgColor" value="#1d70b8" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-                                    <span id="customColorHex" class="text-xs font-bold text-[#00e676] num-font uppercase">#1D70B8</span>
+                                    <span id="customColorHex" class="text-xs font-bold text-[#00e65b] num-font uppercase">#1D70B8</span>
                                 </div>
                             </div>
                         </div>
@@ -1527,34 +1527,16 @@
             const ext = extMap[state.format] || 'png';
             const cleanName = (el.exportFilename.value.trim() || 'einbrainton-photo') + `.${ext}`;
 
-            el.exportCanvas.toBlob(async (blob) => {
+            el.exportCanvas.toBlob((blob) => {
                 if (!blob) return;
-
-                if (navigator.canShare) {
-                    const file = new File([blob], cleanName, { type: state.format });
-                    if (navigator.canShare({ files: [file] })) {
-                        try {
-                            await navigator.share({
-                                files: [file],
-                                title: cleanName
-                            });
-                            showToast(`${i18n[state.lang].toastDownload}${cleanName}`);
-                            return;
-                        } catch (err) {
-                            if (err && err.name === 'AbortError') return;
-                        }
-                    }
-                }
-
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
                 a.download = cleanName;
-                a.style.display = 'none';
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
-                setTimeout(() => URL.revokeObjectURL(url), 5000);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
                 showToast(`${i18n[state.lang].toastDownload}${cleanName}`);
             }, state.format, state.quality);
         });
