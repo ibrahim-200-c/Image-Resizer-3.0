@@ -472,7 +472,7 @@
                                 <span class="text-xs text-slate-300" data-i18n="customColorLabel">নিজের পছন্দমতো রঙ (Custom Color):</span>
                                 <div class="flex items-center gap-2">
                                     <input type="color" id="customBgColor" value="#1d70b8" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-                                    <span id="customColorHex" class="text-xs font-bold text-[#00e65b] num-font uppercase">#1D70B8</span>
+                                    <span id="customColorHex" class="text-xs font-bold text-[#00e676] num-font uppercase">#1D70B8</span>
                                 </div>
                             </div>
                         </div>
@@ -1508,7 +1508,7 @@
         window.addEventListener('touchend', onPointerUp);
 
         
-        el.downloadBtn.addEventListener('click', () => {
+        el.downloadBtn.addEventListener('click', async () => {
             if (!state.img) return;
 
             let finalW = state.targetWidth;
@@ -1527,18 +1527,44 @@
             const ext = extMap[state.format] || 'png';
             const cleanName = (el.exportFilename.value.trim() || 'einbrainton-photo') + `.${ext}`;
 
-            el.exportCanvas.toBlob((blob) => {
-                if (!blob) return;
-                const url = URL.createObjectURL(blob);
+            const isAndroid = /Android/i.test(navigator.userAgent);
+
+            try {
+                const dataUrl = el.exportCanvas.toDataURL(state.format, state.quality);
                 const a = document.createElement('a');
-                a.href = url;
+                a.href = dataUrl;
                 a.download = cleanName;
+                a.rel = 'noopener';
+                a.style.display = 'none';
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
                 showToast(`${i18n[state.lang].toastDownload}${cleanName}`);
-            }, state.format, state.quality);
+            } catch (err) {
+                el.exportCanvas.toBlob(async (blob) => {
+                    if (!blob) return;
+
+                    if (isAndroid && navigator.canShare) {
+                        const file = new File([blob], cleanName, { type: state.format });
+                        if (navigator.canShare({ files: [file] })) {
+                            try {
+                                await navigator.share({ files: [file], title: cleanName });
+                                return;
+                            } catch (e) {}
+                        }
+                    }
+
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = cleanName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 5000);
+                    showToast(`${i18n[state.lang].toastDownload}${cleanName}`);
+                }, state.format, state.quality);
+            }
         });
 
         
