@@ -472,7 +472,7 @@
                                 <span class="text-xs text-slate-300" data-i18n="customColorLabel">নিজের পছন্দমতো রঙ (Custom Color):</span>
                                 <div class="flex items-center gap-2">
                                     <input type="color" id="customBgColor" value="#1d70b8" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-                                    <span id="customColorHex" class="text-xs font-bold text-[#00e65b] num-font uppercase">#1D70B8</span>
+                                    <span id="customColorHex" class="text-xs font-bold text-[#00e676] num-font uppercase">#1D70B8</span>
                                 </div>
                             </div>
                         </div>
@@ -1526,6 +1526,13 @@
             const extMap = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
             const ext = extMap[state.format] || 'png';
             const cleanName = (el.exportFilename.value.trim() || 'einbrainton-photo') + `.${ext}`;
+
+            if (window.AndroidDownloader && typeof window.AndroidDownloader.saveImageBase64 === 'function') {
+                const dataUrl = el.exportCanvas.toDataURL(state.format, state.quality);
+                window.AndroidDownloader.saveImageBase64(dataUrl, cleanName, state.format);
+                showToast(`${i18n[state.lang].toastDownload}${cleanName}`);
+                return;
+            }
 
             el.exportCanvas.toBlob((blob) => {
                 if (!blob) return;
